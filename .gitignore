@@ -1,0 +1,12 @@
+build/
+builddir/
+subprojects/*/
+subprojects/packagecache/
+.DS_Store
+.ipynb_checkpoints/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out

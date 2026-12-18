@@ -1,0 +1,25 @@
+output/TestForModel161.root % Output file name
+22.0                        % Electron beam energy (GeV)
+0.0                         % Nuclear beam momentum (GeV)
+6                           % Target (1-8)
+1                           % Process (1-4)
+10000                       % Nb of events to generate
+10000                       % Nb of TFoam cells
+1000                        % Nb of samples per cell
+1234                        % Seed
+0.15                        % y min
+0.85                        % y Max
+2.0                         % Q2 min (GeV^2)
+30.0                        % Q2 Max (GeV^2)
+20.0                        % W2 min (GeV^2)
+0.7854                      % theta Max electron (rad)
+0.0001                      % t min (GeV^2)
+5.5                         % t Range (GeV^2)
+1                           % Model number (1-4)
+-1.0                        % Electron beam helicity
+3                           % Number of threads
+1.5                         % xBj max
+0                           % momentum min of spectator (GeV)
+0                           % momentum max of spectator (GeV)
+0                           % theta min of spectator (deg)
+0                           % theta max of spectator (deg)

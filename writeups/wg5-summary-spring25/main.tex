@@ -1,0 +1,96 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{cleveref}
+\usepackage[backend=bibtex]{biblatex}
+
+\bibliography{biblio.bib} 
+
+% Page layout
+\geometry{a4paper, margin=1in}
+
+% Title and Author
+\title{Document Title}
+\author{Author Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+After decades of investigating the European Muon Collaboration (EMC) effect \cite{EuropeanMuon:1983wih}, both theorists and experimentalists have been striving to understand its origin by examining the modifications of nucleon structure within the nuclear medium.
+Numerous models have been proposed to account for the EMC effect \cite{Lovato:2016gkq}—namely, the alteration of the structure-function of a bound nucleon relative to a free one. The EMC effect is typically quantified by the ratio $F_2^A/F_2^D$, where $F_2^A$ is the structure-function of a nucleus and $F_2^D$ that of deuterium. Notably, these modifications are significant even in light nuclei such as deuterium and helium, and they become increasingly pronounced in heavier systems \cite{Arrington:2021vuu}.
+
+A novel approach to probing nucleon structure in the nuclear medium is to study light nuclei (e.g., $^2$H and $^4$He) via spectator-tagged deeply virtual Compton scattering (DVCS) or deeply virtual meson production (DVMP). These techniques enable access to the three-dimensional distributions of partons through generalized parton distributions (GPDs). The fully exclusive nature of these measurements not only provides a partonic interpretation of the data but also offers a unique means to study and control final-state interactions. This technique may provide new and clear explanations for nuclear modifications.
+
+DVCS on $^4$He, in particular, offers a straightforward method to access the GPDs of the nucleus. One of the primary advantages of using a $^4$He target is that only two GPDs— $\mathcal{H}$ (chiral even) and $\mathcal{H}_T$ (chiral odd) \cite{Guzey:2003jh}. This simplification allows for a model-independent extraction of the coherent beam spin asymmetry (BSA). 
+Experimentally, the DVCS reaction is indistinguishable from the Bethe-Heitler (BH) process, which is the reaction where the final photon is emitted either from the incoming or the outgoing leptons. The DVCS amplitude is enhanced by interference with the BH process. The differential cross section of leptoproduction of photons for a longitudinally-polarized electron beam ($\lambda = \pm 1$) and an unpolarized $^4$He target can written as \cite{Armstrong:2017wfw}:
+
+\begin{equation}
+	\frac{d^5 \sigma^\lambda}{d x_A d Q^2 d t d \phi_e d \phi}=\frac{\alpha^3}{16 \pi^2} \frac{x_A y}{Q^4 \sqrt{1+\varepsilon^2}} \frac{\left|\mathcal{T}_{B H}\right|^2+\left|\mathcal{T}_{D V C S}^\lambda\right|^2+\mathcal{I}_{B H * D V C S}^\lambda}{e^6}
+\end{equation}
+	
+It is convenient to use the beam-spin asymmetry as DVCS observable because most of the experimental normalization and acceptance issues cancel out in an asymmetry ratio. The beam-spin asymmetry is measured using a longitudinally polarized lepton beam ($L$) on an unpolarized target ($U$) and defined as:
+	
+\begin{equation}
+	A_{LU} = \frac{d\sigma^+ - d\sigma^-}{d\sigma^+ + d\sigma^-}
+\end{equation}
+where $d\sigma^+(d\sigma^-)$ is the DVCS differential cross section for a positive (negative) beam helicity
+
+The expression at twist-2 of the beam-spin asymmetry is: 
+\begin{equation}
+	A_{\mathrm{LU}}(\phi) \sim \frac{s_{1, \text { unp }}^{\mathcal{I}} \sin \phi}{c_{0, \text { unp }}^{\mathrm{BH}}+\left(c_{1, \text { unp }}^{\mathrm{BH}}+c_{1, \text { unp }}^{\mathcal{I}}+\cdots\right) \cos \phi \cdots},
+\end{equation}
+where the ellipsis in the denominator represents smaller terms. The $\sin\phi$ coefficient $s_{1, \text { unp }}$, originating from the DVCS/BH interference term, at leading twist is proportional to a linear combination of the imaginary parts of the four CFFs \cite{Belitsky:2000gz, Niccolai:2015bak}.	
+	
+
+Previous DVCS measurements on $^4$He by the CLAS Collaboration at the 6 GeV program have provided valuable insights into both coherent \cite{CLAS:2017udk} and incoherent \cite{CLAS:2018ddh} processes using a Radial Time Projection Chamber (RTPC). However, these early experiments faced limitations such as slow response times (which increased background), limited particle identification (only $^4$He could be reliably detected), and restricted event rates.
+
+To address these challenges, two tagged DVCS experiments are planned as part of the upcoming 11 GeV CLAS12 ALERT program, which will utilize both $^4$He \cite{Armstrong:2017wfw} and $^2$H targets \cite{Armstrong:2017zcm}. The objective is to detect light ions—ranging from H, $^2$H, $^3$H, $^3$He, to $^4$He—with momenta as low as 70 MeV for proton while managing the high event rates of the CLAS12 experiment. The ALERT detector system comprises a Hyperbolic Drift Chamber (AHDC) and a Time-of-Flight (ATOF) system (see \cref{fig:ALERT}).
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=200pt]{images/alert.png}
+  \caption{The ALERT detector.}
+  \label{fig:ALERT}
+\end{figure}
+
+
+Experimentally, the beam spin asymmetry is determined in each kinematic bin using the DVCS event yields for positive ($N^+$) and negative ($N^-$) helicity states:
+\begin{equation}
+    A_{LU} = \frac{1}{P_b}\frac{N^+ - N^-}{N^+ + N^-}
+\end{equation}
+where $P_b$ is the polarization of the incident electron beam. In the coherent channel, the target $^4$He nucleus remains intact and recoils as a whole. Exclusivity is achieved by detecting the scattered electron and real photon in the forward CLAS12 detector, while the low-momentum recoiling $^4$He nucleus is tagged in ALERT.
+
+Simulations (20M events) of nuclear DVCS reactions on $^4$He at 22 GeV have been performed using the Monte Carlo event generator TOPEG (The Orsay Perugia Event Generator) \cite{Fucini:2019txa}, the CLAS12 GEANT4-based MC (GEMC) package \cite{Ungaro:2024vyy}, which incorporates the full geometry and material details of the ALERT detector and the reconstruction software named COATJAVA \cite{Ziegler:2020gsr}. Since the white paper, the simulation has been updated to include the latest modifications to the ALERT detector, such as inert material and target length; the latest reconstruction software has also been used. 
+
+The CLAS12 Forward Tagger (FT) was also included in these simulations to enhance the acceptance of very forward-emitted real photons (up to approximately 2°). The extracted statistical precision for the BSA from the 22 GeV simulation was scaled to a luminosity of $2\cdot10^{35}$cm$^{-2}$s$^{-1}$ over 20 PAC days. The luminosity has been doubled since the white paper, and the analyzed bins for $x_B$ and $-t$ have been modified to take into account the new luminosity. 
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=450pt]{images/alert22GeV_t_vs_xB.pdf}
+  \caption{The 22 GeV kinematic coverage of x vs. −t phase-space along with the expected ALU for a selected set of bins: ($0.15 \le t < 0.16 $ GeV$^2 | 0.17 \le xB < 0.25$, $0.13 \le t < 0.14$ GeV$^2| 0.135 \le xB < 0.17$ and $0.1 \le t < 0.11$ GeV$^2| 0.05 \le xB < 0.1$ )}
+  \label{fig:t-vs-xB}
+\end{figure}
+
+For the BSA ($A_{LU}$), the simulated data were integrated over the full $Q^2$ range, with an assumed beam polarization of approximately 80\%. \cref{fig:t-vs-xB} presents the projected $A_{LU}$ values in selected bins along with the anticipated 22 GeV kinematic coverage. The \cref{fig:ALU-t} show the BSA at  $90^{\circ}$ for all the bins in $-t$ and $x_B$. The forthcoming 22 GeV JLab upgrade is expected to significantly extend the $Q^2$ reach and enhance the statistics in the lower $x_B$ region. The main limitations of the current simulations are the limited statistics in specific bins and the fact that there is no background, either SIDIS or DV$\pi^0P$; adding these backgrounds will be the next step of the simulation.
+
+\begin{figure}[hbt]
+  \centering
+  \includegraphics[width=200pt]{images/alert22GeV_asymmetry_at_90_vs_t.pdf}
+  \caption{The projection of the BSA at $90^{\circ}$ as a function of $-t$ for all the bins in $x_B$.}
+  \label{fig:ALU-t}
+\end{figure}
+
+
+The ALERT experiment at 12 GeV will produce similar results but with a smaller statistic and kinematic coverage. The EIC will also be able to the tagged DVCS process, but the kinematic coverage will be different \cite{Aschenauer:2025cdq, Jentsch:2021qdp}. It will reach higher $Q^2$ and lower $x_B$ values, allowing us to study the EMC effect in a different kinematic region. So, the update at 22 GeV will allow us to study the tagged DVCS process for $^4$He and $^2$H in a unique kinematic domain.
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,193 @@
+diff --git a/configs/TestForModel161.txt b/configs/TestForModel161.txt
+index 335d231..eded0ab 100644
+--- a/configs/TestForModel161.txt
++++ b/configs/TestForModel161.txt
+@@ -1,25 +1,25 @@
+ output/TestForModel161.root % Output file name
+-11.0                        % Electron beam energy (GeV)
++22.0                        % Electron beam energy (GeV)
+ 0.0                         % Nuclear beam momentum (GeV)
+ 6                           % Target (1-8)
+ 1                           % Process (1-4)
+-10000                       % Nb of events to generate
++1000000                     % Nb of events to generate
+ 10000                       % Nb of TFoam cells
+ 300                         % Nb of samples per cell
+ 1234                        % Seed
+ 0.15                        % y min
+ 0.85                        % y Max
+-1.0                         % Q2 min (GeV^2)
+-8.0                         % Q2 Max (GeV^2)
+-16.0                        % W2 min (GeV^2)
++2.0                         % Q2 min (GeV^2)
++30.0                        % Q2 Max (GeV^2)
++2.0                         % W2 min (GeV^2)
+ 0.7854                      % theta Max electron (rad)
+ 0.01                        % t min (GeV^2)
+-0.5                         % t Range (GeV^2)
++5.5                         % t Range (GeV^2)
+ 1                           % Model number (1-4)
+ -1.0                        % Electron beam helicity
+-1                           % Number of threads
++3                           % Number of threads
+ 1.5                         % xBj max
+ 0                           % momentum min of spectator (GeV)
+ 0                           % momentum max of spectator (GeV)
+ 0                           % theta min of spectator (deg)
+-0                           % theta max of spectator (deg)
+\ No newline at end of file
++0                           % theta max of spectator (deg)
+diff --git a/configs/TestForModel261.txt b/configs/TestForModel261.txt
+index fba7fc5..e10b351 100644
+--- a/configs/TestForModel261.txt
++++ b/configs/TestForModel261.txt
+@@ -3,8 +3,8 @@ output/TestForModel261.root % Output file name
+ 0.0                         % Nuclear beam momentum (GeV)
+ 6                           % Target (1-8)
+ 1                           % Process (1-4)
+-10000                       % Nb of events to generate
+-500                         % Nb of TFoam cells
++100                         % Nb of events to generate
++100                         % Nb of TFoam cells
+ 50                          % Nb of samples per cell
+ 1234                        % Seed
+ 0.15                        % y min
+@@ -22,4 +22,4 @@ output/TestForModel261.root % Output file name
+ 0                           % momentum min of spectator (GeV)
+ 0                           % momentum max of spectator (GeV)
+ 0                           % theta min of spectator (deg)
+-0                           % theta max of spectator (deg)
+\ No newline at end of file
++0                           % theta max of spectator (deg)
+diff --git a/configs/TestForModel361.txt b/configs/TestForModel361.txt
+index 526bd0c..9938b8d 100644
+--- a/configs/TestForModel361.txt
++++ b/configs/TestForModel361.txt
+@@ -4,8 +4,8 @@ output/TestForModel361.root % Output file name
+ 6                           % Target (1-8)
+ 1                           % Process (1-4)
+ 10000                       % Nb of events to generate
+-500                         % Nb of TFoam cells
+-50                          % Nb of samples per cell
++100                         % Nb of TFoam cells
++10                          % Nb of samples per cell
+ 1234                        % Seed
+ 0.15                        % y min
+ 0.85                        % y Max
+diff --git a/configs/TestForModel411.txt b/configs/TestForModel411.txt
+index b54320e..8dbb8e2 100644
+--- a/configs/TestForModel411.txt
++++ b/configs/TestForModel411.txt
+@@ -3,18 +3,18 @@ output/TestForModel411.root % Output file name
+ 0.0                         % Nuclear beam momentum (GeV)
+ 1                           % Target (1-8)
+ 1                           % Process (1-4)
+-100000                      % Nb of events to generate
++1000                        % Nb of events to generate
+ 1000                        % Nb of TFoam cells
+ 100                         % Nb of samples per cell
+ 1234                        % Seed
+-0.15                        % y min
+-0.85                        % y Max
+-1.0                         % Q2 min (GeV^2)
+-8.0                         % Q2 Max (GeV^2)
+-2.0                         % W2 min (GeV^2)
+-0.7854                      % theta Max electron (rad)
++0.05                        % y min
++0.9                         % y Max
++2.0                         % Q2 min (GeV^2)
++10.0                        % Q2 Max (GeV^2)
++12.0                        % W2 min (GeV^2)
++0.745                       % theta Max electron (rad)
+ 0.01                        % t min (GeV^2)
+-0.5                         % t Range (GeV^2)
++1                           % t Range (GeV^2)
+ 4                           % Model number (1-4)
+ -1.0                        % Electron beam helicity
+ 4                           % Number of threads
+@@ -22,4 +22,4 @@ output/TestForModel411.root % Output file name
+ 0                           % momentum min of spectator (GeV)
+ 0                           % momentum max of spectator (GeV)
+ 0                           % theta min of spectator (deg)
+-0                           % theta max of spectator (deg)
+\ No newline at end of file
++0                           % theta max of spectator (deg)
+diff --git a/include/Model/Model261.h b/include/Model/Model261.h
+index 34717b9..bdf3566 100644
+--- a/include/Model/Model261.h
++++ b/include/Model/Model261.h
+@@ -52,7 +52,7 @@ namespace TOPEG
+         double qm = 0;
+         double qM = 0;
+         double Wm = 0;
+-        double TM = 0;
++        double TM = 3.14;
+         double tmi = 0;
+         double tR = 0;
+ 
+diff --git a/include/Model/Model361.h b/include/Model/Model361.h
+index 59ea122..0d357ca 100644
+--- a/include/Model/Model361.h
++++ b/include/Model/Model361.h
+@@ -39,21 +39,22 @@ namespace TOPEG
+         auto Gettm(const std::vector<double>& mc) -> double;
+         auto Model(const std::vector<double>& mc) -> double;
+ 
+-        double xM = 1.5;
+-        double EBene = 0;
+-        double HBene = 0;
+-        double HBmom = 0;
+-        double EBpol = 0;
+-        double s = 0;
+-        double mass = 0;
+-        double ym = 0;
+-        double yM = 0;
+-        double qm = 0;
+-        double qM = 0;
+-        double Wm = 0;
+-        double TM = 0;
+-        double tmi = 0;
+-        double tR = 0;
++        double xM       = 1.5;
++        double EBene    = 0.;
++        double HBene    = 0.;
++        double HBmom    = 0.;
++        double EBpol    = 0.;
++        double s        = 0.;
++        double mass     = 0.;
++        double ym       = 0.;
++        double yM       = 1.;
++        double qm       = 1.;
++        double qM       = 10.;
++        double Wm       = 15.;
++        double TM       = 3.14;
++        double tmi      = 0.;
++        double tR       = 1.;
++
+ 
+         std::atomic<int> counter{0};
+         int ModelNb = 0;
+diff --git a/src/Model/Model261.cc b/src/Model/Model261.cc
+index a20d2c2..0281871 100644
+--- a/src/Model/Model261.cc
++++ b/src/Model/Model261.cc
+@@ -155,5 +155,6 @@ auto TOPEG::Model261::Model(const std::vector<double>& mc) -> double
+     double xb = mass / Constants::PROTON_MASS * xa;
+ 
+     cross_4he_(&xb, &t, &q, &ebeam, &ehadr, &f, &lambda, &ris);
++    std::cout << "ris : " << ris << std::endl;
+     return ris;
+ }
+diff --git a/src/main.cc b/src/main.cc
+index 87e3c0f..da2fa86 100644
+--- a/src/main.cc
++++ b/src/main.cc
+@@ -123,7 +123,7 @@ int main(int argc, char * argv[])
+         switch (modelNb) {
+             case 131:
+                 M = std::make_shared<TOPEG::Model131>(opt17, opt3, opt4, opt1, opt2, opt9, opt10,
+-                                                      opt11, opt12, opt13, opt14, opt15, opt16, opt18, opt20, opt21, opt22, opt23, opt24);
++                    opt11, opt12, opt13, opt14, opt15, opt16, opt18, opt20, opt21, opt22, opt23, opt24);
+                 break;
+             case 161:
+                 M = std::make_shared<TOPEG::Model161>(opt17, opt3, opt4, opt1, opt2, opt9, opt10,
